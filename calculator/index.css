@@ -1,0 +1,170 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8f3e9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Calculator container */
+
+.calculator {
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(20px, 5vw, 40px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        160deg,
+        #75b879,
+        #48a477 55%,
+        #168465
+    );
+
+    overflow: hidden;
+}
+/* Display */
+
+.display {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 30px;
+}
+
+.display-value {
+    color: white;
+    font-size: clamp(32px, 10vw, 48px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Button grid */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, 3vw, 20px);
+
+    flex: 1;
+    min-height: 0;
+}
+
+/* Common button styling */
+
+.btn {
+    min-width: 0;
+    min-height: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: clamp(12px, 4vw, 20px);
+
+    font-size: clamp(24px, 8vw, 38px);
+    font-weight: 400;
+    color: white;
+
+    cursor: pointer;
+
+    background: rgba(220, 245, 230, 0.48);
+
+    box-shadow:
+        0 6px 8px rgba(0, 60, 40, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Hover and click effects */
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.55);
+    color: #007d69;
+}
+
+.btn:active {
+    transform: scale(0.94);
+}
+
+/* Clear button */
+
+.clear {
+    color: #429b65;
+    font-size: 24px;
+}
+
+/* Delete button */
+
+.delete {
+    color: #a6d9c9;
+    background: #007d69;
+    font-size: 32px;
+}
+
+/* Operator buttons */
+
+.operator {
+    color: #a6d9c9;
+    background: #007d69;
+    font-size: 42px;
+}
+
+/* Plus button */
+
+.plus {
+    grid-column: 4;
+    grid-row: 3 / span 2;
+    font-size: 42px;
+}
+
+/* Zero button */
+
+.zero {
+    grid-column: span 2;
+}
+
+/* Equals button */
+
+.equals {
+    grid-column: 4;
+    grid-row: 5;
+    background: #007d69;
+    color: #a6d9c9;
+    font-size: 42px;
+
+    box-shadow:
+        0 0 12px rgba(185, 255, 120, 0.55),
+        0 5px 10px rgba(0, 60, 40, 0.2);
+}
+
+/* Responsive layout */
+
+@media (max-width: 380px) {
+    .calculator {
+        padding: 25px;
+        border-radius: 30px;
+    }
+
+    .buttons {
+        gap: 14px;
+        grid-template-rows: repeat(5, 65px);
+    }
+
+    .btn {
+        border-radius: 16px;
+        font-size: 30px;
+    }
+}
